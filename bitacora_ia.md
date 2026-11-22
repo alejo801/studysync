@@ -88,12 +88,39 @@ Asistente usado: Claude (chat)
 - **Verificación:** `npm run lint` queda en 0 errores, `npm test` pasa con 15 de 15 pruebas aprobadas y los hallazgos quedaron registrados en `revision_seguridad.md`.
 - **Commit relacionado:** 49c5c05
 
+### Entrada 10
+
+- **Fecha:** 2026-11-22
+- **Prompt o sugerencia:** Le entregué a la IA las reglas de negocio de `calcularResumenProgreso`, `validarRecordatorio` y `evaluarPrioridadNotificacion` de StudySync.AI pidiendo diseñar casos mediante particiones de equivalencia, valores límite y tabla de decisión.
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Al revisar la propuesta con las cinco preguntas, detecté que la IA incluyó filas duplicadas dentro de la misma partición de minutos válidos (30 y 45 min) y no había contemplado el borde exacto de `24` horas en la tabla de decisión ni el caso de `0` tareas. Se depuraron las particiones y se añadieron esos límites en `registro_pruebas.md`.
+- **Verificación:** Cada fila de la Sección 1 de `registro_pruebas.md` tiene su partición o borde definido y su esperado calculado directamente desde la regla escrita.
+- **Commit relacionado:** Pendiente de commit de pruebas (Semana 7)
+
+### Entrada 11
+
+- **Fecha:** 2026-11-22
+- **Prompt o sugerencia:** Pedí a la IA generar pruebas unitarias parametrizadas (`test.each`) con comentarios por fila, aserciones exactas (`toEqual`, `toBe`) y verificación de excepciones específicas (`RecordatorioInvalidoError`, `TareaInvalidaError`) sin modificar la lógica existente.
+- **Decisión:** Aceptada con cambios
+- **Por qué:** Al aplicar las tres preguntas de revisión sobre las pruebas generadas, descarté una aserción débil (`toBeDefined()`) y corregí un esperado donde la IA sumaba tareas ya completadas dentro del contador de urgentes pendientes.
+- **Verificación:** `npm test` ejecuta todas las pruebas de las semanas 5, 6 y 7 en verde y `npm run lint` pasa con 0 errores.
+- **Commit relacionado:** Pendiente de commit de pruebas (Semana 7)
+
+### Entrada 12
+
+- **Fecha:** 2026-11-22
+- **Prompt o sugerencia:** Solicité a la IA generar un fixture de datos sintéticos con contexto académico local y casos difíciles (tildes, ñ, apóstrofo, texto vacío y ceros) y probé 4 mutaciones intencionales en `src/gestionTareas.ts` (`<` por `<=`, `>` por `>=` y eliminación de filtro de completadas).
+- **Decisión:** Aceptada
+- **Por qué:** Permitió comprobar que no existen datos de personas reales y detectar que faltaba el borde exacto de `24` horas cuando la mutación `<=` no hizo fallar la suite inicialmente; tras agregar el caso límite, las 4 mutaciones fueron atrapadas por las pruebas.
+- **Verificación:** Tras revertir cada mutación con `git restore src/gestionTareas.ts`, `npm test` pasa al 100% y los resultados quedaron documentados en las Secciones 3 y 4 de `registro_pruebas.md`.
+- **Commit relacionado:** Pendiente de commit de registro y bitácora (Semana 7)
+
 ## Resumen
 
 | Decisión | Cantidad |
 |---|---|
-| Aceptadas | 6 |
-| Aceptadas con cambios | 1 |
+| Aceptadas | 7 |
+| Aceptadas con cambios | 3 |
 | Rechazadas | 1 |
 
 ## Errores que atraparon las pruebas
