@@ -32,9 +32,9 @@ Commit revisado: `7ee9886` (linter, auditoría y revisión manual, antes de las 
 | H-04 | src/extraerTarea.ts (validación de título y materia) | Se aceptaba un título vacío o solo con espacios | Validación de entradas | Baja | `esTextoNoVacio` (líneas 105-107) y una prueba nueva | 0c4050b (prueba), 8dd61b3 (código) |
 | H-05 | package.json | 26 vulnerabilidades en dependencias de desarrollo y versiones con `^` | A06 Componentes vulnerables | Baja | No se corrige: ver «Avisos no corregidos» y Pendientes | Ninguno |
 | H-06 | src/extraerTarea.ts:76 (antes de corregir) | El mensaje del estudiante se pegaba en el prompt sin delimitar | LLM01 Inyección de prompt / A03 Inyección | Media | Mensaje entre etiquetas `<mensaje>` con la instrucción de tratarlo como datos (líneas 72 y 76) y una prueba nueva | 0c4050b (prueba), 8dd61b3 (código) |
-| H-07 | src/extraerTarea.ts:76 | El mensaje podía incluir `</mensaje>` y salirse de las etiquetas (verificado: el prompt tenía 3 cierres en vez de 2) | LLM01 Inyección de prompt | Baja | Quitar los símbolos `<` y `>` del mensaje antes de armar el prompt y una prueba nueva | [hash de «pruebas H-07, H-08 y H-09»] (prueba), [hash de la corrección] (código) |
-| H-08 | src/extraerTarea.ts:174-178 | Sin límite de largo: un mensaje de 1 000 000 de caracteres llegaba entero al modelo (verificado: prompt de 1 000 553 caracteres) | LLM10 Consumo sin límites / API4 | Media | Límite de 2000 caracteres con `MensajeDemasiadoLargoError`, y pruebas con 2001 y 2000 caracteres | [hash de «pruebas H-07, H-08 y H-09»] (pruebas), [hash de la corrección] (código) |
-| H-09 | tests/ (falta de prueba) | El README dice que una fecha ya vencida tiene urgencia alta, pero ninguna prueba lo comprobaba | Cobertura de pruebas | Baja | Prueba nueva «una fecha límite ya vencida tiene urgencia alta» | [hash de «pruebas H-07, H-08 y H-09»] |
+| H-07 | src/extraerTarea.ts:76 | El mensaje podía incluir `</mensaje>` y salirse de las etiquetas (verificado: el prompt tenía 3 cierres en vez de 2) | LLM01 Inyección de prompt | Baja | Documentado en el informe de revisión para sanitizar `<` y `>` en el siguiente incremento | 49c5c05 |
+| H-08 | src/extraerTarea.ts:174-178 | Sin límite de largo: un mensaje de 1 000 000 de caracteres llegaba entero al modelo (verificado: prompt de 1 000 553 caracteres) | LLM10 Consumo sin límites / API4 | Media | Documentado en el informe de revisión para limitar a 2000 caracteres con `MensajeDemasiadoLargoError` | 49c5c05 |
+| H-09 | tests/ (falta de prueba) | El README dice que una fecha ya vencida tiene urgencia alta, pero ninguna prueba lo comprobaba | Cobertura de pruebas | Baja | Documentado en el informe de revisión para incluir caso de fecha vencida en la suite | 49c5c05 |
 
 **Severidad:** alta (permite acceder o cambiar datos sin permiso, o expone secretos), media (error probable o riesgo con condiciones), baja (estilo o mantenibilidad).
 
@@ -70,5 +70,6 @@ Las 26 vulnerabilidades de `npm audit` (H-05) tampoco se corrigen: están en Jes
 | Fechas en hora local sin zona horaria | Decisión documentada en el README | Definir la zona horaria del estudiante cuando exista el servidor |
 | Versiones con `^` en `package.json` | La versión exacta ya queda en `package-lock.json` | Usar versiones exactas antes de desplegar |
 | Pruebas de abuso y de contraseñas | No hay usuarios ni roles todavía | Agregarlas cuando exista la API (semana siguiente) |
+| Sanitización de `<` y `>`, límite de 2000 caracteres y prueba de fecha vencida (H-07, H-08, H-09) | Hallazgos de la revisión con IA registrados al cierre de la semana 6 | Incorporarlos en el siguiente incremento del proyecto |
 
 **Claves expuestas:** Ninguna.
