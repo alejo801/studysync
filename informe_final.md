@@ -53,7 +53,7 @@ El estudiante necesita centralizar sus pendientes sin tener que digitar cada cam
 
 ## 5. Estado final del sistema
 
-- **Arquitectura:** Aplicación web adaptable al celular conectada a una API REST y una base de datos relacional (`ADR-001` en [docs/Diseno_S4.pdf](docs/Diseno_S4.pdf)). En este repositorio está programado y probado todo el núcleo lógico del sistema en TypeScript (`src/extraerTarea.ts` y `src/gestionTareas.ts`), separado de la parte visual y manteniendo la conexión con la IA del lado del servidor para proteger la clave.
+- **Arquitectura y aplicación funcional:** Aplicación web y móvil adaptable desarrollada con **Ionic + Angular** en el frontend (`studysync-ionic`) conectada a un servidor backend y base de datos (`ADR-001` en [docs/Diseno_S4.pdf](docs/Diseno_S4.pdf)). La interfaz visual cuenta con módulo de ingreso, espacio de trabajo (`workspace`), tema claro/oscuro, centro de notificaciones, exportación de agenda a PDF, Word y Excel, y el servicio `AsistenteAiService` para interpretar mensajes y comandos. En paralelo, el núcleo lógico puro en TypeScript (`src/extraerTarea.ts` y `src/gestionTareas.ts`) está aislado en este repositorio para ejecutar pruebas automatizadas, validación de seguridad y CI/CD de forma independiente.
 - **Funcionalidades terminadas (historias *Must*):**
   - `HU-01` (*Must* — **Terminada**): Leer un mensaje informal y sacar título, materia, fecha límite, plataforma y urgencia, calculando la urgencia según las horas que faltan y avisando si el mensaje no tiene ninguna tarea (`sin_tarea`) o si falla el servicio (`error_servicio`).
   - `HU-02` (*Must* — **Terminada**): Permitir corregir o editar cualquier dato de la tarjeta antes de guardarla en la agenda (`editarTarea`).
@@ -61,8 +61,8 @@ El estudiante necesita centralizar sus pendientes sin tener que digitar cada cam
   - `HU-07` (*Must* — **Terminada**): Marcar una tarea como entregada (`marcarCompletada`) y separar las pendientes de las completadas (`filtrarPorEstado`).
 - **Pruebas:** 28 pruebas unitarias automáticas en Jest repartidas en tres archivos ([tests/extraerTarea.test.ts](tests/extraerTarea.test.ts) con 10 pruebas, [tests/extraerTarea.revision.test.ts](tests/extraerTarea.revision.test.ts) con 5 pruebas de seguridad y errores, y [tests/gestionTareas.test.ts](tests/gestionTareas.test.ts) con 13 pruebas de la agenda). Todas pasan al 100 % y se ejecutan solas en GitHub Actions: [CI StudySync.AI #1](https://github.com/alejo801/studysync/actions/runs/45750386479).
 - **Pendientes:**
-  - `HU-06` (*Must* — **Pendiente de integración**): El envío automático de notificaciones antes de que venza la tarea quedó diseñado en la base de datos (`tabla Recordatorio`) y en la API (`POST /tareas/{id}/recordatorios`), pero quedó pendiente de programar porque requiere montar un servicio en segundo plano (cron) conectado a correo o notificaciones push.
-  - Historias *Should* y *Could* (`HU-04`, `HU-05`, `HU-08`, `HU-09`, `HU-10`): Interpretar fechas relativas más complejas, sacar varias tareas de un mismo mensaje largo, dictar por voz, leer capturas de pantalla y conectar con Google Calendar. Se dejaron para después para asegurar que lo principal quedara bien hecho y probado.
+  - `HU-06` (*Must* — **Pendiente de despliegue**): El diseño de recordatorios en la base de datos (`tabla Recordatorio`) y la interfaz del centro de notificaciones ya existen, pero quedó pendiente configurar un servicio programado (cron/push) en servidor en la nube para enviar alertas automáticas cuando la app esté cerrada.
+  - Historias *Should* y *Could* (`HU-04`, `HU-05`, `HU-08`, `HU-09`, `HU-10`): Dictado por voz, lectura automática de capturas de pantalla (OCR) y sincronización directa con Google Calendar, dejadas para una siguiente versión tras priorizar las funcionalidades principales.
 
 ## 6. Reflexión ética y legal
 
